@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>AI Blog Generator</title>
+    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+
+    <style>
+        @keyframes rotate{
+            from{
+                transform: rotate(0deg);
+            }
+            to{
+                transform: rotate(360deg);
+            }
+        }
+        @-webkit-keyframes rotate{
+            from{
+                transform: rotate(0deg);
+            }
+            to{
+                transform: rotate(360deg);
+            }
+        }
+
+        .load{
+           width: 100px;
+           height: 100px;
+           margin: 110px auto 0 ;
+           border: solid 10px #b810f0;
+           border-radius: 50%;
+           border-right-color: transparent;
+           border-bottom-color: transparent;
+
+
+              -webkit-transition: all 0.5s ease-in-;
+           -webkit-animation-name: rotate;
+           -webkit-animation-duration: 1.0s;
+           -webkit-animation-iteration-count: infinite;
+           -webkit-animation-timing-function: linear;
+
+
+           transition: all 0.5s ease-in-;
+           animation-name: rotate;
+           animation-duration: 1.0s;
+           animation-iteration-count: infinite;
+           animation-timing-function: linear;
+
+
+        }
+    </style>
+  
+</head>
+<body class="flex flex-col min-h-scrren bg-gray-100 font-sans antialised">
+    <!-- Navbar -->
+    <nav class="bg-blue-600 p-4 text-white flex justify-between ">
+        <div>
+            <h1 class="text-3xl font-bold">AI Blog Generator</h1>
+        </div>
+        <div>
+            <a href="#"  class="text-white hover:underline">Welcome {{user.username}}</a>
+            <a href="/blog-list" class="text-white  hover:underline">Save Blog posts</a>
+            <a href="logout" class="text-white  hover:underline">Logout</a>
+        </div>
+    </nav>  
+<br>
+<br>
+        <!--main-->
+        <div class="flex-grow container mx-auto mt-10 px-4 sm:px-0">
+            <div class="max-w-3xl mx-auto bg-white p-6 rounded-lg shadow-md transition-transform transform hover:scale-105 flex flex-col">
+                <!-- Introduction secrions -->
+                <div class="text-center">
+                    <h2 class="text-2xl font-semibold mb-4">Welcome To AI Blog Generator </h2>
+                    <p class="text-grey-700"> Generate high-quality blog article from youtube </p>
+                </div>
+                <br>
+
+                <!-- youtube section  -->
+
+                <div>
+                    <h2 class="text-xl mb-4 font-semibold ">Enter for Youtube Video link  </h2>
+                    <div class="flex space-x-4">
+                        <input type="url" id="youtubeLink" placeholder="Enter Youtube Video Link..." class="flex-grow p-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-yellow-500">
+                        <button id="generateBtn" class="bg-blue-600 text-white px-4 py-2 rounded-r-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">Generate Blog</button>
+
+                    </div>
+                </div>
+
+                <!-- Generated blog display section  -->
+                <div style="display: none;" id="loading-circle" class="load">
+
+                </div>
+
+                 <!-- Section for loading in circle  -->
+
+                <section class="mt-10 flex-grow">
+                    <h2 class="text-xl mb-4 font-semibold">Generated Blog Articles</h2>
+                    <div id="blog content" class="mt-2 text-grey-700 space-y-4">
+                       
+
+
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- footer  -->
+        <footer class="bg-blue-600 text-black text-center p-4 mt-10">
+            <p>&copy; 2024 AI Blog Generator. All rights reserved.</p>
+        </footer>
+
+
+
+<script>
+    document.getElementById('generateBlogButton').addEventListener('click', async () => {
+        const youtubeLink = document.getElementById('youtubeLink').value;
+        // const loadingIndicator = document.getElementById('loading-circle');
+        const blogContent = document.getElementById('blog-content');
+
+        if (youtubeLink) {
+            document.getElementById('loading-circle').style.display = 'block';
+            // loadingIndicator.classList.remove('hidden');
+
+            blogContent.innerHTML = '';
+
+            const endpointURL = '/generate-blog';
+
+            try {
+                const response = await fetch(endpointURL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ link: youtubeLink }),
+                });
+
+                const data = await response.json();
+
+                blogContent.innerHTML = data.content;  // Fixed typo here
+                loadingIndicator.classList.add('hidden');
+                
+            } catch (error) {
+                console.error('Error occurred:', error);
+                alert('Something went wrong. Please try again later.');
+                // loadingIndicator.classList.add('hidden');
+            }
+            document.getElementById('loading-circle').style.display = 'none';
+        } else {
+            alert('Please enter a valid YouTube link.');
+        }
+    });
+</script>
+
+</body>
+</html>
